@@ -1,41 +1,23 @@
-import React, {useEffect} from "react";
-import Lenis from "@studio-freight/lenis";
-import Home from "./pages/Home";
-import About from "./pages/About";
-import ContactForm from "./pages/ContactForm";
-import Navbar from "./layouts/Navbar";
-import Footer from "./layouts/Footer";
+import Nav from "./components/Nav";
+import Hero from "./components/Hero";
+import About from "./components/About";
+import Work from "./components/Work";
+import Stack from "./components/Stack";
+import Contact from "./components/Contact";
+import Footer from "./components/Footer";
 
-const App: React.FC = () => {
-  useEffect(() => {
-    const lenis = new Lenis({
-      duration: 1.9,
-      easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      touchMultiplier: 2,
-      infinite: false,
-    });
-
-    function raf(time: number) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
-
-    requestAnimationFrame(raf);
-
-    return () => {
-      lenis.destroy();
-    };
-  }, []);
-
+export default function App() {
   return (
-    <div className="text-white bg-black">
-      <Navbar />
-      <Home />
-      <About />
-      <ContactForm />
+    <>
+      <Nav />
+      <main>
+        <Hero />
+        <About />
+        <Work />
+        <Stack />
+        <Contact />
+      </main>
       <Footer />
-    </div>
+    </>
   );
-};
-
-export default App;
+}

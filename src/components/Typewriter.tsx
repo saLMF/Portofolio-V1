@@ -1,57 +1,49 @@
-import React, {useState, useEffect} from "react";
+import {useEffect, useState} from "react";
+import {usePrefersReducedMotion} from "../hooks";
 
-interface TypewriterProps {
-  texts: string[];
-  typingSpeed?: number;
-  pauseTime?: number;
-}
-
-const Typewriter: React.FC<TypewriterProps> = ({
-  texts,
-  typingSpeed = 180,
-  pauseTime = 4200,
-}) => {
-  const [displayedText, setDisplayedText] = useState("");
-  const [currentTextIndex, setCurrentTextIndex] = useState(0);
-  const [isTyping, setIsTyping] = useState(true);
+/** Types each word, holds, deletes, moves on. Shows the first word statically if reduced motion is on. */
+export default function Typewriter({
+  words,
+  typeMs = 90,
+  deleteMs = 45,
+  holdMs = 1800,
+}: {
+  words: readonly string[];
+  typeMs?: number;
+  deleteMs?: number;
+  holdMs?: number;
+}) {
+  const reduce = usePrefersReducedMotion();
+  const [wordIndex, setWordIndex] = useState(0);
+  const [text, setText] = useState("");
+  const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
-    const currentText = texts[currentTextIndex];
-    let timeout: NodeJS.Timeout;
-
-    if (isTyping) {
-      if (displayedText.length < currentText.length) {
-        timeout = setTimeout(() => {
-          setDisplayedText((prev) => prev + currentText.charAt(prev.length));
-        }, typingSpeed);
-      } else {
-        setIsTyping(false);
-        timeout = setTimeout(() => {
-          setIsTyping(true);
-        }, pauseTime);
-      }
-    } else {
-      if (displayedText.length > 0) {
-        timeout = setTimeout(() => {
-          setDisplayedText((prev) => prev.slice(0, -1));
-        }, typingSpeed / 2);
-      } else {
-        setIsTyping(true);
-        setCurrentTextIndex((prev) => (prev + 1) % texts.length);
-      }
+    if (reduce) {
+      setText(words[0]);
+      return;
     }
+    const word = words[wordIndex];
+    let t: number | undefined;
 
-    return () => clearTimeout(timeout);
-  }, [
-    displayedText,
-    isTyping,
-    currentTextIndex,
-    texts,
-    typingSpeed,
-    pauseTime,
-  ]);
+    if (!deleting && text === word) {
+      t = window.setTimeout(() => setDeleting(true), holdMs);
+    } else if (deleting && text === "") {
+      setDeleting(false);
+      setWordIndex((i) => (i + 1) % words.length);
+    } else {
+      t = window.setTimeout(
+        () => setText(word.slice(0, deleting ? text.length - 1 : text.length + 1)),
+        deleting ? deleteMs : typeMs,
+      );
+    }
+    return () => window.clearTimeout(t);
+  }, [text, deleting, wordIndex, words, reduce, typeMs, deleteMs, holdMs]);
 
-  return <span>{displayedText}|</span>;
-};
-
-export default Typewriter;
+  return (
+    <span>
+      {text}
+      <span className="caret ml-0.5 inline-block h-[1em] w-[2px] translate-y-[3px] bg-amber" aria-hidden />
+    </span>
+  );
+}

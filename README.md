@@ -1,50 +1,43 @@
-# React + TypeScript + Vite
+# Portofolio — Faisal Maulud Fazry
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Single-page portfolio. React + TypeScript + Vite + Tailwind CSS.
 
-Currently, two official plugins are available:
+## Menjalankan
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
-
-- Configure the top-level `parserOptions` property like this:
-
-```js
-export default tseslint.config({
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+```bash
+npm install
+npm run dev       # development
+npm run build     # production build (tsc + vite)
+npm run preview   # cek hasil build
 ```
 
-- Replace `tseslint.configs.recommended` to `tseslint.configs.recommendedTypeChecked` or `tseslint.configs.strictTypeChecked`
-- Optionally add `...tseslint.configs.stylisticTypeChecked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and update the config:
+## Mengedit konten
 
-```js
-// eslint.config.js
-import react from 'eslint-plugin-react'
+Semua teks, project, skill, dan link ada di **`src/content.ts`**. Komponen tidak menyimpan copy sendiri, jadi cukup edit file itu.
 
-export default tseslint.config({
-  // Set the react version
-  settings: { react: { version: '18.3' } },
-  plugins: {
-    // Add the react plugin
-    react,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended rules
-    ...react.configs.recommended.rules,
-    ...react.configs['jsx-runtime'].rules,
-  },
-})
+- Tambah project → isi array `projects` (taruh gambar di `public/images/`, format `.webp` disarankan, lebar ±800px).
+- Ubah skill/tool → array `skills` dan `tools`.
+- Ganti form → `formspreeId`.
+- Angka "8+" dan "3+" di `profile.stats` masih dari versi lama, cek lagi.
+
+## Catatan performa
+
+- Gambar sudah di-resize dan di-convert ke WebP (total `public/images` ±170 KB).
+- Animasi berbasis CSS atau `IntersectionObserver`, tanpa library animasi.
+- `prefers-reduced-motion` dihormati: animasi diganti tampilan statis.
+
+## Struktur
+
+```
+src/
+  content.ts        data & copy (edit di sini)
+  hooks.ts          useReveal, useActiveSection, useCountUp, usePrefersReducedMotion
+  components/
+    Terminal.tsx    terminal interaktif di hero (help, whoami, projects, cd, ...)
+    Hero.tsx        hero + spotlight mouse
+    About.tsx       bio + stat count-up
+    Work.tsx        kartu project
+    Stack.tsx       skill & tools
+    Contact.tsx     social links + form Formspree
+    Nav.tsx         navigasi, indikator section aktif, progress bar scroll
 ```

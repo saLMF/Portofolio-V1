@@ -1,27 +1,22 @@
-module.exports = {
-  content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: ["./index.html", "./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
-      animation: {
-        "spin-slow": "spin 100s linear infinite",
-        twinkle: "twinkle 4s ease-in-out infinite",
+      colors: {
+        ink: "#0F0E0C", // page background
+        surface: "#181713", // cards
+        line: "#2E2B25", // hairlines
+        paper: "#F2EBDD", // body text
+        muted: "#A59D8C", // secondary text (7.1:1 on ink)
+        amber: "#FFB347", // the one accent colour
       },
-      keyframes: {
-        twinkle: {
-          "0%, 100%": {opacity: 0.2},
-          "50%": {opacity: 0.8},
-        },
-      },
-      height: {
-        100: "100px",
-        200: "200px",
-      },
-      width: {
-        100: "100px",
-        200: "200px",
+      fontFamily: {
+        display: ['ui-serif', '"Iowan Old Style"', '"Palatino Linotype"', "Georgia", "serif"],
+        sans: ["ui-sans-serif", "system-ui", "-apple-system", '"Segoe UI"', "Roboto", "sans-serif"],
+        mono: ["ui-monospace", '"SFMono-Regular"', "Menlo", "Consolas", "monospace"],
       },
     },
   },
-  variants: {},
   plugins: [],
 };
