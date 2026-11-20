@@ -2,7 +2,7 @@ import {useRef} from "react";
 import type {PointerEvent} from "react";
 import {Download} from "lucide-react";
 import {profile} from "../content";
-import Terminal from "../pages/Terminal";
+import Terminal from "./Terminal";
 import Typewriter from "./Typewriter";
 
 export default function Hero() {

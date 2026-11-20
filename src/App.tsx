@@ -1,9 +1,9 @@
 import Nav from "./components/Nav";
 import Hero from "./components/Hero";
-import About from "./components/About";
+import About from "./pages/About";
 import Work from "./components/Work";
 import Stack from "./components/Stack";
-import Contact from "./components/Contact";
+import Contact from "./pages/Contact";
 import Footer from "./components/Footer";
 
 export default function App() {

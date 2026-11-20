@@ -1,8 +1,8 @@
 import {useEffect, useRef} from "react";
 import {ValidationError, useForm} from "@formspree/react";
 import {formspreeId, socials} from "../content";
-import Reveal from "./Reveal";
-import SectionHeader from "./SectionHeader";
+import Reveal from "../components/Reveal";
+import SectionHeader from "../components/SectionHeader";
 
 function ContactForm() {
   const [state, handleSubmit] = useForm(formspreeId);

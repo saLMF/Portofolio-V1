@@ -1,7 +1,7 @@
 import {profile} from "../content";
 import {useCountUp, useReveal} from "../hooks";
-import Reveal from "./Reveal";
-import SectionHeader from "./SectionHeader";
+import Reveal from "../components/Reveal";
+import SectionHeader from "../components/SectionHeader";
 import {Download} from "lucide-react";
 
 function Stat({value, suffix, label}: {value: number; suffix: string; label: string}) {
