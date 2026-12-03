@@ -9,7 +9,7 @@ export default function Hero() {
   const ref = useRef<HTMLElement>(null);
   const frame = useRef(0);
 
-  // Moves the amber spotlight under the cursor. Mouse only; touch has no hover.
+  // Moves the liquid spotlight under the cursor. Mouse only; touch has no hover.
   const onPointerMove = (e: PointerEvent<HTMLElement>) => {
     if (e.pointerType !== "mouse" || !ref.current) return;
     const el = ref.current;
@@ -30,32 +30,33 @@ export default function Hero() {
       onPointerMove={onPointerMove}
       className="relative isolate flex min-h-[100svh] items-center overflow-hidden"
     >
-      <div
-        className="hero-grid absolute inset-0 -z-10"
-        aria-hidden
-      />
-      <div
-        className="hero-spot absolute inset-0 -z-10"
-        aria-hidden
-      />
+      <div className="hero-grid absolute inset-0 -z-10" aria-hidden />
+      <div className="hero-spot absolute inset-0 -z-10" aria-hidden />
 
-      <div className="mx-auto grid w-full max-w-6xl items-center gap-12 px-6 pb-16 pt-28 md:grid-cols-[1fr_1.05fr] md:gap-16 md:px-10">
+      <div className="mx-auto grid w-full max-w-6xl items-center gap-12 px-6 pb-16 pt-32 md:grid-cols-[1fr_1.05fr] md:gap-16 md:px-10">
         <div>
           <p
-            className="enter font-mono text-sm text-amber"
+            className="enter glass-pill inline-flex items-center gap-2.5 rounded-full px-4 py-1.5 font-mono text-xs text-fog"
             style={{animationDelay: "0ms"}}
           >
+            <span
+              className="size-2 rounded-full bg-flamingo shadow-[0_0_10px_#FF3B8D]"
+              aria-hidden
+            />
             ~/faisal — portfolio
           </p>
           <h1
-            className="enter font-display mt-5 text-5xl leading-[1.05] md:text-7xl"
+            className="enter font-display mt-6 text-5xl font-semibold tracking-tight leading-[1.04] text-paper md:text-7xl"
             style={{animationDelay: "120ms"}}
           >
-            I&apos;m <span className="italic text-amber">Faisal</span>
+            I&apos;m{" "}
+            <span className="text-flamingo drop-shadow-[0_0_24px_rgba(255,59,141,0.35)]">
+              Faisal
+            </span>
             <br /> Maulud Fazry.
           </h1>
           <p
-            className="enter mt-6 min-h-[2rem] text-xl text-muted md:text-2xl"
+            className="enter mt-6 min-h-[2rem] text-xl text-fog/85 md:text-2xl"
             style={{animationDelay: "240ms"}}
           >
             <Typewriter words={profile.roles} />
@@ -64,10 +65,7 @@ export default function Hero() {
             className="enter mt-10 flex flex-wrap gap-4"
             style={{animationDelay: "360ms"}}
           >
-            <a
-              href="#work"
-              className="btn-primary"
-            >
+            <a href="#work" className="btn-primary">
               See my work →
             </a>
             <a
@@ -76,19 +74,12 @@ export default function Hero() {
               rel="noopener noreferrer"
               className="btn-ghost"
             >
-              Download CV{" "}
-              <Download
-                className="size-4"
-                aria-hidden
-              />
+              Download CV <Download className="size-4" aria-hidden />
             </a>
           </div>
         </div>
 
-        <div
-          className="enter"
-          style={{animationDelay: "300ms"}}
-        >
+        <div className="enter" style={{animationDelay: "300ms"}}>
           <Terminal />
         </div>
       </div>

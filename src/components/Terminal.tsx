@@ -69,7 +69,7 @@ function run(cmd: string, args: string[]): ReactNode[] | "clear" {
             href={p.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-amber underline underline-offset-4"
+            className="text-flamingo-soft underline underline-offset-4 hover:text-flamingo"
           >
             {new URL(p.href).host}
           </a>
@@ -92,7 +92,7 @@ function run(cmd: string, args: string[]): ReactNode[] | "clear" {
               href={s.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-amber underline underline-offset-4"
+              className="text-flamingo-soft underline underline-offset-4 hover:text-flamingo"
             >
               {s.handle}
             </a>
@@ -109,7 +109,7 @@ function run(cmd: string, args: string[]): ReactNode[] | "clear" {
 
     default:
       return [
-        <span className="text-amber">
+        <span className="text-flamingo-soft">
           command not found: {cmd}. try &apos;help&apos;.
         </span>,
       ];
@@ -140,7 +140,7 @@ export default function Terminal() {
     const out = run(cmd.toLowerCase(), args);
     const echo = line(
       <>
-        <span className="text-amber">visitor@fmf</span>
+        <span className="text-flamingo">visitor@fmf</span>
         <span className="text-muted">:~$ </span>
         {input}
       </>,
@@ -171,10 +171,13 @@ export default function Terminal() {
 
   return (
     <div className="terminal" onClick={() => inputRef.current?.focus()}>
-      <div className="flex items-center gap-2 border-b border-line px-4 py-3">
-        <span className="size-2.5 rounded-full bg-line" aria-hidden />
-        <span className="size-2.5 rounded-full bg-line" aria-hidden />
-        <span className="size-2.5 rounded-full bg-amber/70" aria-hidden />
+      <div className="flex items-center gap-2 border-b border-fog/15 bg-fog/[0.06] px-5 py-3.5">
+        <span className="size-2.5 rounded-full bg-fog/35" aria-hidden />
+        <span className="size-2.5 rounded-full bg-fog/60" aria-hidden />
+        <span
+          className="size-2.5 rounded-full bg-flamingo shadow-[0_0_8px_#FF3B8D]"
+          aria-hidden
+        />
         <span className="ml-auto font-mono text-xs text-muted">fmf — zsh</span>
       </div>
 
@@ -182,7 +185,7 @@ export default function Terminal() {
         ref={bodyRef}
         role="log"
         aria-label="Terminal output"
-        className="h-72 overflow-y-auto px-4 py-3 font-mono text-sm leading-relaxed text-paper/90"
+        className="h-72 overflow-y-auto px-5 py-4 font-mono text-sm leading-relaxed text-paper/90"
       >
         {lines.map((l) => (
           <div key={l.id} className="whitespace-pre-wrap break-words">
@@ -192,13 +195,13 @@ export default function Terminal() {
       </div>
 
       <form
-        className="flex items-center gap-2 border-t border-line px-4 py-3 font-mono text-sm"
+        className="flex items-center gap-2 border-t border-fog/15 bg-ink-deep/35 px-5 py-3 font-mono text-sm"
         onSubmit={(e) => {
           e.preventDefault();
           exec(value);
         }}
       >
-        <span className="text-amber" aria-hidden>
+        <span className="text-flamingo" aria-hidden>
           $
         </span>
         <input
@@ -215,13 +218,13 @@ export default function Terminal() {
         />
       </form>
 
-      <div className="flex flex-wrap gap-2 border-t border-line px-4 py-3">
+      <div className="flex flex-wrap gap-2 border-t border-fog/15 bg-fog/[0.04] px-5 py-3.5">
         {QUICK.map((c) => (
           <button
             key={c}
             type="button"
             onClick={() => exec(c)}
-            className="chip transition-colors hover:border-amber hover:text-amber"
+            className="chip transition-all hover:border-flamingo/70 hover:bg-flamingo/15 hover:text-white"
           >
             {c}
           </button>

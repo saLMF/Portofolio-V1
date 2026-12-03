@@ -4,17 +4,36 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink: "#0F0E0C", // page background
-        surface: "#181713", // cards
-        line: "#2E2B25", // hairlines
-        paper: "#F2EBDD", // body text
-        muted: "#A59D8C", // secondary text (7.1:1 on ink)
-        amber: "#FFB347", // the one accent colour
+        ink: "#141C27", // 60% main: Charcoal Blue base
+        "ink-deep": "#0D131C", // deeper Charcoal Blue shadow tone
+        surface: "#233042", // Charcoal Blue elevated surface
+        fog: "#D4DCE6", // 30% secondary: Fog Silver
+        line: "#4A5A70", // cool slate-silver hairline
+        paper: "#EEF3F8", // crisp silver-white body text
+        muted: "#A6B4C6", // Fog Silver secondary text
+        flamingo: "#FF3B8D", // 10% accent: Flamingo Neon
+        "flamingo-soft": "#FF75B0", // softer Flamingo Neon highlight
       },
       fontFamily: {
-        display: ['ui-serif', '"Iowan Old Style"', '"Palatino Linotype"', "Georgia", "serif"],
-        sans: ["ui-sans-serif", "system-ui", "-apple-system", '"Segoe UI"', "Roboto", "sans-serif"],
-        mono: ["ui-monospace", '"SFMono-Regular"', "Menlo", "Consolas", "monospace"],
+        display: [
+          "-apple-system",
+          "BlinkMacSystemFont",
+          '"SF Pro Display"',
+          '"Segoe UI"',
+          "Roboto",
+          "sans-serif",
+        ],
+        sans: [
+          "-apple-system",
+          "BlinkMacSystemFont",
+          '"SF Pro Text"',
+          "ui-sans-serif",
+          "system-ui",
+          '"Segoe UI"',
+          "Roboto",
+          "sans-serif",
+        ],
+        mono: ['"SF Mono"', "ui-monospace", '"SFMono-Regular"', "Menlo", "Consolas", "monospace"],
       },
     },
   },

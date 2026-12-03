@@ -41,40 +41,63 @@ export default function Nav() {
   }, []);
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-        scrolled ? "border-b border-line bg-ink/80 backdrop-blur-md" : "bg-transparent"
-      }`}
-    >
-      <nav aria-label="Main" className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 md:px-10">
-        <a href="#top" className="font-display text-xl tracking-wide">
-          {profile.monogram}
-          <span className="text-amber">.</span>
-        </a>
-
-        <ul className="flex items-center gap-1 text-sm md:gap-2">
-          {LINKS.map((l) => (
-            <li key={l.id}>
-              <a
-                href={`#${l.id}`}
-                aria-current={active === l.id ? "location" : undefined}
-                className={`block rounded-md px-2.5 py-1.5 transition-colors ${
-                  active === l.id ? "text-amber" : "text-muted hover:text-paper"
-                }`}
-              >
-                {l.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-4 pt-4 md:px-8">
       <div
-        ref={progress}
-        aria-hidden
-        className="absolute inset-x-0 bottom-0 h-px origin-left bg-amber"
-        style={{transform: "scaleX(0)"}}
-      />
+        className={`pointer-events-auto relative mx-auto max-w-5xl overflow-hidden rounded-full transition-all duration-300 ${
+          scrolled
+            ? "glass-pill"
+            : "border border-fog/15 bg-fog/[0.06] backdrop-blur-xl"
+        }`}
+      >
+        <nav
+          aria-label="Main"
+          className="flex items-center justify-between px-4 py-2.5 md:px-6"
+        >
+          <a
+            href="#top"
+            className="font-display text-lg font-semibold tracking-tight text-paper transition hover:text-white md:text-xl"
+          >
+            {profile.monogram}
+            <span className="text-flamingo">.</span>
+          </a>
+
+          <ul className="flex items-center gap-1 text-xs md:gap-1.5 md:text-sm">
+            {LINKS.map((l) => {
+              const isActive = active === l.id;
+              return (
+                <li key={l.id}>
+                  <a
+                    href={`#${l.id}`}
+                    aria-current={isActive ? "location" : undefined}
+                    className={`block rounded-full px-3 py-1.5 font-medium transition-all duration-200 ${
+                      isActive
+                        ? "border border-fog/30 bg-fog/15 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35)]"
+                        : "text-muted hover:bg-fog/[0.08] hover:text-paper"
+                    }`}
+                  >
+                    <span className="inline-flex items-center gap-1.5">
+                      {isActive && (
+                        <span
+                          className="size-1.5 rounded-full bg-flamingo shadow-[0_0_8px_#FF3B8D]"
+                          aria-hidden
+                        />
+                      )}
+                      {l.label}
+                    </span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+
+        <div
+          ref={progress}
+          aria-hidden
+          className="absolute inset-x-0 bottom-0 h-[2px] origin-left bg-gradient-to-r from-fog/40 via-flamingo to-flamingo-soft"
+          style={{transform: "scaleX(0)"}}
+        />
+      </div>
     </header>
   );
 }

@@ -16,7 +16,7 @@ function ContactForm() {
     <form
       ref={formRef}
       onSubmit={handleSubmit}
-      className="space-y-5 rounded-2xl border border-line bg-surface p-6 md:p-8"
+      className="glass-panel space-y-5 rounded-[28px] p-6 md:p-8"
     >
       <div>
         <label htmlFor="email" className="label">
@@ -64,11 +64,15 @@ function ContactForm() {
         <ValidationError prefix="Message" field="message" errors={state.errors} />
       </div>
 
-      <div role="status" aria-live="polite" className="min-h-6 text-sm text-amber">
+      <div role="status" aria-live="polite" className="min-h-6 text-sm text-flamingo-soft">
         {state.succeeded && "Thanks for reaching out! I'll get back to you soon."}
       </div>
 
-      <button type="submit" disabled={state.submitting} className="btn-primary w-full justify-center disabled:opacity-50">
+      <button
+        type="submit"
+        disabled={state.submitting}
+        className="btn-primary w-full justify-center disabled:opacity-50"
+      >
         {state.submitting ? "Sending…" : "Send message"}
       </button>
     </form>
@@ -90,10 +94,10 @@ export default function Contact() {
                   href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center justify-between rounded-xl border border-line bg-surface px-5 py-4 transition hover:border-amber/60"
+                  className="glass-panel-interactive group flex items-center justify-between rounded-2xl px-5 py-4"
                 >
-                  <span className="font-medium">{s.label}</span>
-                  <span className="font-mono text-sm text-muted transition group-hover:text-amber">
+                  <span className="font-medium text-paper">{s.label}</span>
+                  <span className="font-mono text-sm text-muted transition group-hover:text-flamingo-soft">
                     {s.handle} ↗
                   </span>
                 </a>

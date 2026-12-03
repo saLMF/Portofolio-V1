@@ -43,7 +43,7 @@ export default function Typewriter({
   return (
     <span>
       {text}
-      <span className="caret ml-0.5 inline-block h-[1em] w-[2px] translate-y-[3px] bg-amber" aria-hidden />
+      <span className="caret ml-0.5 inline-block h-[1em] w-[2px] translate-y-[3px] bg-flamingo" aria-hidden />
     </span>
   );
 }
